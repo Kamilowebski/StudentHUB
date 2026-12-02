@@ -52,7 +52,7 @@ public final class MainActivity extends Activity {
         super.onCreate(savedState);
         organizer = getSharedPreferences("organizer", MODE_PRIVATE);
         web = new WebView(this);
-        web.setBackgroundColor(0xfff4f5fa);
+        web.setBackgroundColor(0xfff5f6fa);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setAllowFileAccess(false);
         web.getSettings().setAllowContentAccess(false);
@@ -68,7 +68,7 @@ public final class MainActivity extends Activity {
         final int navigationColor = 0xffffffff;
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(0xfff4f5fa);
+        root.setBackgroundColor(0xfff5f6fa);
         root.addView(web, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         if (Build.VERSION.SDK_INT >= 35) {
             android.view.View navigationInset = new android.view.View(this);
@@ -96,7 +96,7 @@ public final class MainActivity extends Activity {
             });
         } else {
             getWindow().setNavigationBarColor(navigationColor);
-            getWindow().setStatusBarColor(0xfff4f5fa);
+            getWindow().setStatusBarColor(0xffffffff);
             android.view.View decor = getWindow().getDecorView();
             decor.setSystemUiVisibility(decor.getSystemUiVisibility()
                     | android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR

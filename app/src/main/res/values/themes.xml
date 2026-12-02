@@ -1,8 +1,8 @@
 <resources>
     <style name="Theme.StudentHUB" parent="android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:colorAccent">#553BC7</item>
-        <item name="android:windowBackground">#F4F5FA</item>
-        <item name="android:statusBarColor">#F4F5FA</item>
+        <item name="android:colorAccent">#4F46E5</item>
+        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:navigationBarColor">#FFFFFF</item>
     </style>

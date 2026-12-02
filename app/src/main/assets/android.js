@@ -145,10 +145,13 @@ window.renderAndroid = key => {
  view.innerHTML=content+'<section class="mail-list list" aria-label="Skrzynka odbiorcza">'+
   (shown.length?shown.map(message=>{
    const title=esc(message.subject||'(Bez tematu)');
+   const sender=message.from||'';
+   const initial=Array.from(sender.trim())[0]?.toLocaleUpperCase('pl-PL')||'@';
    return '<div class="mail-row'+(message.read?'':' unread')+'">'+(selecting?'<label class="mail-select"><input type="checkbox" data-mail-select="'+esc(message.uid)+'" aria-label="Zaznacz: '+title+'" '+(selected.has(message.uid)?'checked':'')+'></label>':'')+
     '<button class="mail-item" data-native="read" data-uid="'+esc(message.uid)+'">'+
     (message.read?'':'<span class="mail-dot" aria-label="Nieprzeczytana"></span>')+
-    '<span class="mail-lines"><strong>'+title+'</strong><small>'+esc(message.from||'')+'</small></span>'+
+    '<span class="mail-avatar" aria-hidden="true">'+esc(initial)+'</span>'+
+    '<span class="mail-lines"><strong>'+esc(sender)+'</strong><small>'+title+'</small></span>'+
     '<time>'+esc(message.date||'')+'</time></button></div>';
   }).join(''):empty(unreadOnly?'Brak nieprzeczytanych wiadomości.':'Skrzynka odbiorcza jest pusta.'))+'</section>';
 

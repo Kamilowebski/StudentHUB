@@ -1,43 +1,48 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:paddingStart="14dp" android:paddingEnd="14dp"
-    android:paddingTop="8dp" android:paddingBottom="8dp"
+    android:orientation="vertical" android:clipToOutline="true"
     android:background="@drawable/plan_widget_background">
+    <TextView android:layout_width="match_parent" android:layout_height="26dp"
+        android:gravity="center_vertical" android:paddingStart="14dp"
+        android:background="#4F46E5" android:text="StudentHUB"
+        android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
-        android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal">
+        android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal"
+        android:paddingStart="14dp" android:paddingEnd="14dp">
         <TextView android:layout_width="70dp" android:layout_height="wrap_content"
-            android:text="Teraz" android:textColor="#B8EBD5" android:textSize="12sp" android:textStyle="bold" />
+            android:text="Teraz" android:textColor="#4338CA" android:textSize="12sp" android:textStyle="bold" />
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
             android:layout_weight="1" android:orientation="vertical">
             <TextView android:id="@+id/widget_current_title" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:text="Brak trwających lekcji"
-                android:singleLine="true" android:ellipsize="end" android:textColor="#FFFFFF"
+                android:singleLine="true" android:ellipsize="end" android:textColor="#1E1B4B"
                 android:textStyle="bold" android:textSize="14sp" />
             <TextView android:id="@+id/widget_current_meta" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end"
-                android:textColor="#EBE2FF" android:textSize="12sp" />
+                android:textColor="#5F6674" android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
-    <TextView android:layout_width="match_parent" android:layout_height="1dp" android:background="#6C5B9F" />
+    <TextView android:layout_width="match_parent" android:layout_height="1dp" android:background="#ECEEF5" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
-        android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal">
+        android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal"
+        android:paddingStart="14dp" android:paddingEnd="14dp">
         <LinearLayout android:layout_width="70dp" android:layout_height="wrap_content" android:orientation="vertical">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Następne" android:textColor="#DCCAFF" android:textSize="12sp" android:textStyle="bold" />
+                android:text="Następne" android:textColor="#4338CA" android:textSize="12sp" android:textStyle="bold" />
             <Chronometer android:id="@+id/widget_countdown" android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:visibility="gone"
-                android:textColor="#DCCAFF" android:textSize="11sp" />
+                android:textColor="#4338CA" android:textSize="11sp" />
         </LinearLayout>
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
             android:layout_weight="1" android:orientation="vertical">
             <TextView android:id="@+id/widget_next_title" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:text="Brak zaplanowanych lekcji"
-                android:singleLine="true" android:ellipsize="end" android:textColor="#FFFFFF"
+                android:singleLine="true" android:ellipsize="end" android:textColor="#1E1B4B"
                 android:textStyle="bold" android:textSize="14sp" />
             <TextView android:id="@+id/widget_next_meta" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end"
-                android:textColor="#EBE2FF" android:textSize="12sp" />
+                android:textColor="#5F6674" android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

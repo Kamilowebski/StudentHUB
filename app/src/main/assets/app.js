@@ -150,9 +150,9 @@ function home() {
   const item=sorted(key).find(entry=>entry.status!==completed&&entry.date>=day());
   return '<section><div class="section-top"><h3>'+label+'</h3></div>'+(item?card(key,item):empty(message))+'</section>';
  }).join('');
- const hero = next?'<div class="hero-art">'+icon('cap')+'</div><div class="hero-label">'+icon('calendar')+'Następne zajęcia</div><h2>'+esc(next.title)+'</h2><div class="hero-meta"><span>'+icon('clock')+esc(shortDay(next.date)+' · '+next.time+(next.endTime?'–'+next.endTime:''))+'</span>'+(place?'<span>'+icon('pin')+esc(place)+'</span>':'')+
+ const hero = next?'<div class="hero-label">'+icon('calendar')+'Następne zajęcia</div><h2>'+esc(next.title)+'</h2><div class="hero-meta"><span>'+icon('clock')+esc(shortDay(next.date)+' · '+next.time+(next.endTime?'–'+next.endTime:''))+'</span>'+(place?'<span>'+icon('pin')+esc(place)+'</span>':'')+
  (minutes?'<span class="hero-countdown">Za '+minutes+' min</span>':'')+(next.teacher?'<span>'+icon('cap')+esc(next.teacher)+'</span>':'')+'</div><a class="hero-button" href="#plan">'+icon('calendar')+'Zobacz plan</a>':
- '<div class="hero-art">'+icon('cap')+'</div><div class="hero-label">'+icon('calendar')+'Następne zajęcia</div><h2>Brak nadchodzących zajęć</h2><button class="hero-button" data-add="subjects">'+icon('plus')+'Dodaj przedmiot</button>';
+ '<div class="hero-label">'+icon('calendar')+'Następne zajęcia</div><h2>Brak nadchodzących zajęć</h2><button class="hero-button" data-add="subjects">'+icon('plus')+'Dodaj przedmiot</button>';
  const quick = [
   ['zjazdy','Zjazdy','blue'],['zaliczenia','Zaliczenia','green'],
   ['platnosci','Płatności','orange']
@@ -160,7 +160,7 @@ function home() {
  return heading('Twój pulpit',esc(new Date(now).toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})))+
  ongoing+'<section class="hero">'+hero+'</section>'+
  (tomorrowLessons.length?'<section class="tomorrow-plan"><div class="section-top"><h2>Plan na jutro</h2><a href="#dzien/'+tomorrow+'">Otwórz plan</a></div>'+
- '<div class="stack">'+tomorrowLessons.map(item=>card('zajecia',item,true,now)).join('')+'</div></section>':'')+
+ '<div class="stack">'+tomorrowLessons.map(item=>card('zajecia',item,true,now,true)).join('')+'</div></section>':'')+
  '<section class="deadlines"><div class="section-top"><h2>Najbliższe terminy</h2></div><div class="deadline-grid">'+deadlines+'</div></section><div class="dash-grid">'+(next?.date===tomorrow?'':'<section><div class="section-top"><h2>'+(next&&next.date!==tomorrow?'Plan zajęć · '+shortDay(next.date).toLowerCase():'Plan zajęć')+'</h2><a href="#plan">Cały plan</a></div><div class="stack">'+(daily.length?daily.slice(0,3).map(item=>card('zajecia',item,true)).join(''):empty('Dodaj zajęcia, aby zobaczyć je w planie.'))+'</div></section>')+'<section><div class="section-top"><h2>Szybki dostęp</h2></div><div class="quick">'+quick+'</div></section></div>';
 }
 const settingsSections = ['organizacja','import-planu','przypomnienia','kopia','o-aplikacji'];
